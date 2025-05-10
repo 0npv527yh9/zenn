@@ -3,7 +3,7 @@ title: "期待値 DP の漸化式などで現れる方程式の解法"
 emoji: "🤔"
 type: "tech" # tech: 技術記事 / idea: アイデア
 topics: ["競技プログラミング", "期待値DP"]
-published: false
+published: true
 ---
 
 ## 概要
