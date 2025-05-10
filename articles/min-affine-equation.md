@@ -79,7 +79,7 @@ $\sum$ の場合は単に $E[i]$ の項を左辺に移項すればよいです�
 ## 問題設定
 
 $f_i(x)$ を $x$ の一次関数 $f_i (x) = a_i x + b_i$ とする。
-ただし、$a_i < 1$, $b_i$ は任意の実数とする。
+ただし、$a_i < 0$, $b_i$ は任意の実数とする。
 
 $x$ に関する方程式
 
@@ -272,6 +272,8 @@ $$
 
 と表せる。
 
+期待値の最小化を行う期待値 DP の漸化式はこの形式になることがある。
+
 ### $\max_i (a'_i x + b'_i) = 0 \ (a'_i > 0)$ の解
 
 $\min_i (a_i x + b_i) = 0$ の両辺に $-1$ をかけると
@@ -342,8 +344,8 @@ $$
 $E\left [ \left \lfloor \frac N A \right \rfloor \right ]$ は、$2 \le A$ より $E[N]$ と異なる。
 $E \left [ \left \lfloor \frac N b \right \rfloor \right ]$ は、$b = 1$ の場合に $E[N]$ となる。
 
-上式を $E[N]$ に関する方程式と見る。
-$a_1 = 0, b_1 = X + E\left [ \left \lfloor \frac N A \right \rfloor \right ], a_2 = \frac 1 6, b_2 = Y + \sum_{b=2}^6 \left( \frac 1 6 E \left [ \left \lfloor \frac N b \right \rfloor \right ] \right)$ とおくと、
+上式を $E[N]$ に関する方程式と見て、[$x = \min_i (a'_i x + b_i) \ (a'_i < 1)$ の解](#の解) の方法で解を求める。
+$a_1 = 0, b_1 = X + E\left [ \left \lfloor \frac N A \right \rfloor \right ], a_2 = \frac 1 6, b_2 = Y + \sum_{b=2}^6 \left( \frac 1 6 E \left [ \left \lfloor \frac N b \right \rfloor \right ] \right)$ とおくと、$a_i < 1$ であり、
 
 $$
   E[N] = \min_{i \in \left \{ 1, 2 \right \}} \left( a_i E[N] + b_i \right)
@@ -366,3 +368,5 @@ $$
 $$
 
 となり、[ABC 350 E - Toward 0 の解説](https://atcoder.jp/contests/abc350/editorial/9812) と同じ式が得られた。
+
+期待値 DP では $a_i$ にあたる部分は確率となり、基本的には $a_i < 1$ が満たされるので上記のやり方で解が求まる。($a_i = 1$ の場合は別途考慮)
