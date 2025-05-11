@@ -3,7 +3,7 @@ title: "Rust 1.82 (2024-10-17) 以降の raw pointer の作成方法"
 emoji: "🦀"
 type: "tech" # tech: 技術記事 / idea: アイデア
 topics: ["Rust"]
-published: false
+published: true
 ---
 
 ## Rust 1.82 以降の raw pointer の作成方法
