@@ -1,5 +1,5 @@
 ---
-title: "Rust 1.82 (2024-10-17) 以降の raw pointer (生ポインタ) の作成方法"
+title: "Rust 1.82 (2024-10-17) 以降の raw pointer の作成方法"
 emoji: "🦀"
 type: "tech" # tech: 技術記事 / idea: アイデア
 topics: ["Rust"]
@@ -56,7 +56,7 @@ assert_eq!(unsafe { raw_f2.read_unaligned() }, 2);
 
 ## 経緯
 
-raw pointer の生成方法の変遷の経緯をまとめます。
+raw pointer の作成方法の変遷の経緯をまとめます。
 プログラムは [Announcing Rust 1.82.0 | Rust Blog](https://blog.rust-lang.org/2024/10/17/Rust-1.82.0/#native-syntax-for-creating-a-raw-pointer) に記載のものを引用します。
 
 ### Rust 1.51 より前の問題点
@@ -101,9 +101,9 @@ error[E0793]: reference to packed field is unaligned
    = help: copy the field contents to a local variable, or replace the reference with a raw pointer and use `read_unaligned`/`write_unaligned` (loads and stores via `*p` must be properly aligned even when using raw pointers)
 ```
 
-### 1.51 で導入された `ptr::addr_of!`, `ptr::addr_of_mut!`
+### Rust 1.51 で導入された `ptr::addr_of!`, `ptr::addr_of_mut!`
 
-Rust 1.51 では raw pointer を reference を経由することなく生成するマクロとして `ptr::addr_of!`, `ptr::addr_of_mut!` が導入されました。これにより適切に align されていない場合や未初期化の場合であっても安全に raw pointer を生成することができるようになりました。
+Rust 1.51 では raw pointer を reference を経由することなく作成するマクロとして `ptr::addr_of!`, `ptr::addr_of_mut!` が導入されました。これにより適切に align されていない場合や未初期化の場合であっても安全に raw pointer を作成することができるようになりました。
 
 ```rust
 // This is the old way of creating a pointer.
@@ -112,9 +112,9 @@ let ptr = std::ptr::addr_of!(p.not_aligned_field);
 
 (Rust 1.82 の資料のため `old way` と書かれている。)
 
-### 1.82 で導入された `&raw const`, `&raw mut`
+### Rust 1.82 で導入された `&raw const`, `&raw mut`
 
-Rust 1.82 ではさらに `ptr::addr_of!`, `ptr::addr_of_mut!` と同様の機能を、マクロではなく native syntax `&raw const`, `&raw mut` として導入しました。
+Rust 1.82 ではさらに `ptr::addr_of!`, `ptr::addr_of_mut!` と同様の機能を、マクロではなく native な構文 `&raw const`, `&raw mut` として導入しました。
 
 ```rust
 // This is the new way.
