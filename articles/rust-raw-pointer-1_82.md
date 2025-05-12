@@ -1,5 +1,5 @@
 ---
-title: "Rust 1.82 (2024-10-17) 以降の raw pointer の作成方法"
+title: "Rust 1.82 (2024-10-17) 以降の raw pointer (生ポインタ) の作成方法"
 emoji: "🦀"
 type: "tech" # tech: 技術記事 / idea: アイデア
 topics: ["Rust"]
