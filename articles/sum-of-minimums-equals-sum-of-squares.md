@@ -3,7 +3,7 @@ title: "Σ Σ min(i, j) = Σ k^2"
 emoji: "🧱"
 type: "tech" # tech: 技術記事 / idea: アイデア
 topics: ["数学", "数え上げ"]
-published: false
+published: true
 ---
 
 ## 概要
