@@ -106,7 +106,7 @@ $$
 
 :::details グラフによる直感的な証明
 
-![step1-graph](/images/min-affine-equation/step1.png)
+![step1-graph](/images/dp-piecewise-affine-equation/step1.png)
 
 $y = 0$, $y = \min_i f_i(x)$ の交点が存在すると仮定して、その交点の 1 つの $x$ 座標を任意に $\beta_1$ とおく。
 このとき、$\min$ の定義から $\min_i f_i(\beta_1) = f_j(\beta_1)$ となる $j$ が存在する。
@@ -169,7 +169,7 @@ $$
 
 :::details グラフによる直感的な証明
 
-![step2-graph](/images/min-affine-equation/step2.png)
+![step2-graph](/images/dp-piecewise-affine-equation/step2.png)
 *矛盾が起こるケース*
 
 $\min_i \alpha_i = \alpha_j$ となる $j$ が存在する。
