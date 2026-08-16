@@ -18,6 +18,6 @@
   "homepage": "https://github.com/0npv527yh9/zenn#readme",
   "description": "",
   "dependencies": {
-    "zenn-cli": "^0.1.159"
+    "zenn-cli": "^0.5.2"
   }
 }
