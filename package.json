@@ -16,8 +16,9 @@
     "url": "https://github.com/0npv527yh9/zenn/issues"
   },
   "homepage": "https://github.com/0npv527yh9/zenn#readme",
-  "description": "",
+  "description": "* [📘 How to use](https://zenn.dev/zenn/articles/zenn-cli-guide)",
   "dependencies": {
-    "zenn-cli": "^0.5.2"
-  }
+    "zenn-cli": "^0.5.18"
+  },
+  "type": "commonjs"
 }
